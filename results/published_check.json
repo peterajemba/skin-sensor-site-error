@@ -1,0 +1,85 @@
+{
+ "positions": [
+  {
+   "segment": "thigh",
+   "position": "lateral proximal",
+   "fraction": 0.25,
+   "mm_from_proximal": 105,
+   "mm_from_distal": 316,
+   "inside_deforming_zone": true
+  },
+  {
+   "segment": "thigh",
+   "position": "lateral middle",
+   "fraction": 0.5,
+   "mm_from_proximal": 210,
+   "mm_from_distal": 210,
+   "inside_deforming_zone": false
+  },
+  {
+   "segment": "thigh",
+   "position": "lateral distal",
+   "fraction": 0.75,
+   "mm_from_proximal": 316,
+   "mm_from_distal": 105,
+   "inside_deforming_zone": true
+  },
+  {
+   "segment": "shank",
+   "position": "lateral proximal",
+   "fraction": 0.25,
+   "mm_from_proximal": 96,
+   "mm_from_distal": 286,
+   "inside_deforming_zone": true
+  },
+  {
+   "segment": "shank",
+   "position": "lateral middle",
+   "fraction": 0.5,
+   "mm_from_proximal": 191,
+   "mm_from_distal": 191,
+   "inside_deforming_zone": false
+  },
+  {
+   "segment": "shank",
+   "position": "lateral distal",
+   "fraction": 0.75,
+   "mm_from_proximal": 286,
+   "mm_from_distal": 96,
+   "inside_deforming_zone": false
+  }
+ ],
+ "calm_fraction": {
+  "thigh": 0.12114014251781473,
+  "shank": 0.7382198952879581
+ },
+ "tests": [
+  {
+   "prediction": "thigh sensors less stable than shank sensors (calm length thigh 12%, shank 74% of the segment)",
+   "published": "Scalera 2021: thigh medians up to about 9 deg, shank and foot under 4 deg; Kamstra 2022: largest artefact on the thigh",
+   "supported": true
+  },
+  {
+   "prediction": "lateral proximal shank (inside the knee's zone) is the least stable shank site",
+   "published": "Scalera 2021: lateral proximal shank significantly higher than the other shank sites",
+   "supported": true
+  },
+  {
+   "prediction": "lateral middle thigh (the only lateral thigh site outside both zones) is the steadiest lateral thigh site",
+   "published": "Scalera 2021: no significant difference among the three lateral thigh sites",
+   "supported": false
+  },
+  {
+   "prediction": "Paper 4a's rig: outer thigh steadier than front of thigh in hip flexion (turn error 1.4 vs 1.9 deg)",
+   "published": "Scalera 2021: frontal thigh significantly steadier than all lateral thigh sites",
+   "supported": false
+  }
+ ],
+ "gravity_leakage_m_s2": {
+  "2 deg": 0.34,
+  "3.8 deg": 0.65,
+  "6 deg": 1.03,
+  "9.1 deg": 1.55,
+  "12 deg": 2.04
+ }
+}

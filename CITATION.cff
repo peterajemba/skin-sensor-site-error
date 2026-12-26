@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it and the accompanying paper."
+title: "Skin-mounted inertial sensor error from skin motion: code and results"
+authors:
+  - family-names: Ajemba
+    given-names: Peter O.
+    orcid: "https://orcid.org/0009-0006-4970-6401"
+license: MIT
+version: 1.0.0
+date-released: 2026-12-26
+preferred-citation:
+  type: article
+  title: "Predicting the error of a skin-mounted inertial sensor from how the skin under it moves"
+  authors:
+    - family-names: Ajemba
+      given-names: Peter O.
+      orcid: "https://orcid.org/0009-0006-4970-6401"
+  journal: "IEEE Transactions on Biomedical Engineering"
+  status: submitted
