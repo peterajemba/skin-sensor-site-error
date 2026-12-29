@@ -27,7 +27,7 @@ Developed with Python 3.13, NumPy 2.5, SciPy 1.18 and Matplotlib 3.11. Scripts a
 | People under impacts, Table III, Fig. 5 | `src/check_kuo.py`, `src/make_kuo_figure.py` | `kuo_check.json`, `figures/fig7_kuo.png` |
 | Shank vs ankle sensor, Table IV, Fig. 6 | `src/check_warmerdam.py`, `src/make_warmerdam_figure.py` | `warmerdam_check.json`, `figures/fig8_warmerdam.png` |
 | Sensor vs optical markers, Table IV, Supplementary Fig. S2 | `src/check_warmerdam_markers.py`, `src/make_markers_figure.py` | `warmerdam_markers_check.json`, `figures/fig9_markers.png` |
-| 4D-scan check (prepared, not run) | `src/dfaust_site_error.py` (`--selftest` runs without data) | `dfaust_script_selftest.json` |
+| 4D-scan check (Table V, Supplementary Section S6) | `src/dfaust_site_error.py --fps 60 --radius 40` (needs Dynamic FAUST and the companion skin-coordinate loaders; `--selftest` runs without data) | `dfaust_script_selftest.json`; `dfaust/README.md` (summaries are in the paper only, under the data licence) |
 
 Figure file numbers follow the order in which they were made, not the paper's figure numbers; the table above maps them.
 

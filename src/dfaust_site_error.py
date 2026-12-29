@@ -171,6 +171,7 @@ def main():
     ap.add_argument("--radius", type=float, default=25.0, help="patch radius, mm")
     ap.add_argument("--cutoff", type=float, default=None, help="low-pass before derivatives, Hz (default fps/5)")
     ap.add_argument("--sites", type=int, default=24, help="sites per segment")
+    ap.add_argument("--out", default=None, help="output JSON (default results/v2/line3_site_error[_<fps>fps].json)")
     ap.add_argument("--selftest", action="store_true")
     args = ap.parse_args()
     if args.selftest:
@@ -198,9 +199,13 @@ def main():
             rec["segments"][sg] = summarize(rows)
         results.append(rec)
         tr = rec["segments"]["trunk"]
-        print(f"{name:32s} trunk att {tr['att_deg']['median']:.1f} deg, accel {tr['accel']['median']:.2f} m/s2 "
-              f"(tilt {tr['accel_tilt']['median']:.2f}), f* {tr['f_star_hz']['median']:.1f} Hz")
-    out = os.path.join(D.ROOT, "results", "v2", "line3_site_error.json")
+        if tr is None:   # no trunk site had enough patch points in this sequence
+            print(f"{name:32s} trunk: no usable site")
+        else:
+            print(f"{name:32s} trunk att {tr['att_deg']['median']:.1f} deg, accel {tr['accel']['median']:.2f} m/s2 "
+                  f"(tilt {tr['accel_tilt']['median']:.2f}), f* {tr['f_star_hz']['median']:.1f} Hz")
+    tag = "" if args.fps == 10 else f"_{int(args.fps)}fps"
+    out = args.out or os.path.join(D.ROOT, "results", "v2", f"line3_site_error{tag}.json")
     with open(out, "w") as fp:
         json.dump(results, fp, indent=1)
     print("written", out, "(summaries only; keep private under the Dynamic FAUST licence)")
