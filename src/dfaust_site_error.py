@@ -7,6 +7,7 @@ labels already are. Copy this file and site_error_model.py there and run
 
     python3 dfaust_site_error.py --fps 10            # Paper 4b's parts (every 6th frame)
     python3 dfaust_site_error.py --fps 60 PART.zip   # parts re-extracted with --step 1
+    python3 dfaust_site_error.py --fps 60 --radius 25 PART.zip   # the 25 mm check
 
 or, anywhere, run the built-in check on a made-up limb with a known answer:
 
@@ -25,7 +26,7 @@ What it computes, per sequence and segment:
   soft tissue artefact, the whole skin envelope turning on the bone, is not
   seen and adds to these numbers in a real person.
 * sites spread over the segment (farthest-point sampling); each site is a
-  patch of skin within --radius mm, followed by its best rigid fit in the
+  patch of skin within --radius mm (default 40), followed by its best rigid fit in the
   segment frame (patch rotation phi and centroid shift tau);
 * the sensor errors of a device bonded to that patch, from the line 3 model
   (site_error_model.predicted_errors_finite): attitude, gyro and
@@ -67,7 +68,7 @@ def farthest_points(P, k, seed=0):
     return np.array(idx)
 
 
-def segment_site_errors(V, seg_idx, sites, fps, radius_mm=25.0, cutoff=6.0, min_pts=4):
+def segment_site_errors(V, seg_idx, sites, fps, radius_mm=40.0, cutoff=6.0, min_pts=4):
     """V: (T, N, 3) positions in mm, z up. seg_idx: vertex indices of the
     segment. sites: vertex indices (subset of seg_idx). Returns one dict per
     site with RMS errors, or None where the patch has too few points."""
@@ -144,10 +145,12 @@ def selftest():
     # quantity computed without filtering at full rate
     seg = np.arange(len(zz))
     sites = farthest_points(P0, 12)
-    rows_full = segment_site_errors(V, seg, sites, fps=1000.0, cutoff=None)
+    # 25 mm patches here, as in results/dfaust_script_selftest.json (this limb's
+    # skin points are dense enough for small patches)
+    rows_full = segment_site_errors(V, seg, sites, fps=1000.0, radius_mm=25.0, cutoff=None)
     V100 = V[::10]
-    rows_100 = segment_site_errors(V100, seg, sites, fps=100.0, cutoff=None)
-    rows_10 = segment_site_errors(V[::100], seg, sites, fps=10.0, cutoff=None)
+    rows_100 = segment_site_errors(V100, seg, sites, fps=100.0, radius_mm=25.0, cutoff=None)
+    rows_10 = segment_site_errors(V[::100], seg, sites, fps=10.0, radius_mm=25.0, cutoff=None)
     res = []
     for a, b, c in zip(rows_full, rows_100, rows_10):
         if a and b and c:
@@ -168,7 +171,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("parts", nargs="*")
     ap.add_argument("--fps", type=float, default=10.0)
-    ap.add_argument("--radius", type=float, default=25.0, help="patch radius, mm")
+    ap.add_argument("--radius", type=float, default=40.0,
+                    help="patch radius, mm (default 40: the mesh's edges are 15-19 mm, so at 25 mm most trunk and thigh patches hold under 4 points and are dropped)")
     ap.add_argument("--cutoff", type=float, default=None, help="low-pass before derivatives, Hz (default fps/5)")
     ap.add_argument("--sites", type=int, default=24, help="sites per segment")
     ap.add_argument("--out", default=None, help="output JSON (default results/v2/line3_site_error[_<fps>fps].json)")
