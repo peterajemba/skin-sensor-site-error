@@ -6,8 +6,8 @@ authors:
     given-names: Peter O.
     orcid: "https://orcid.org/0009-0006-4970-6401"
 license: MIT
-version: 1.0.0
-date-released: 2026-12-26
+version: 1.0.1
+date-released: 2026-12-30
 preferred-citation:
   type: article
   title: "Predicting the error of a skin-mounted inertial sensor from how the skin under it moves"
@@ -16,4 +16,4 @@ preferred-citation:
       given-names: Peter O.
       orcid: "https://orcid.org/0009-0006-4970-6401"
   journal: "IEEE Transactions on Biomedical Engineering"
-  status: submitted
+  status: in-preparation
